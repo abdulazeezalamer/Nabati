@@ -83,6 +83,12 @@ button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .mrow button,.btns button.sm{padding:4px 14px;font-size:13px}
 footer{text-align:center;color:var(--mu);font-size:13px;margin-top:30px}
 @media(max-width:700px){.io{grid-template-columns:1fr}.logo{font-size:54px}.mname{font-size:34px}}
+.hero{align-items:flex-start}.badge{font-size:16px}.det{margin-top:12px;font-size:16px}.bw{color:var(--bad)}.cands{align-items:center}
+.gs{flex-wrap:wrap}.g{max-width:100%}.card{min-width:0}.rl{color:var(--mu);font-size:13px;margin:10px 0 6px}
+#vt .card+.card{margin-top:16px}.pl{margin-top:14px}.pr{padding:4px 8px;border-radius:10px}.pr.aj{margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07);padding-inline-start:28px}.pr.out{background:rgba(255,107,107,.1)}
+.pr input{width:100%;background:transparent;border:1px solid transparent;color:var(--ink);font:400 22px Amiri,serif;padding:2px 6px;border-radius:8px;outline:none}.pr input:focus{border-color:var(--gold)}
+.fl{display:inline-block;font-size:13px;color:var(--bad);margin-inline-end:12px;padding:0 6px 4px}.fl.w{color:var(--warn)}.new{margin-top:20px;border-top:1px solid var(--bd);padding-top:16px}
+@media(max-width:700px){.card{padding:16px}.u{min-width:20px;padding:2px 1px}.u b{font-size:25px}.we{margin-inline-end:8px}.row{gap:12px 6px}textarea{font-size:22px;min-height:70px}#tp{min-height:200px}.pr input{font-size:18px}.pr.aj{padding-inline-start:16px}header{margin-bottom:18px}}
 </style>
 </head>
 <body>
@@ -90,316 +96,407 @@ footer{text-align:center;color:var(--mu);font-size:13px;margin-top:30px}
 <header>
   <h1 class="logo">ميزان</h1>
   <div class="orn"></div>
-  <p class="sub">اكتب البيت وشوف وزنه وتفعيلاته ومواضع الكسر فيه</p>
+  <p class="sub">اكتب بيتك النبطي وشوف بحره، ووين الكسر فيه</p>
 </header>
 
-<nav class="tabs"><button id="tA" class="on">تحليل بيت</button><button id="tT">تدريب على قصائد</button></nav>
+<nav class="tabs"><button id="tA" class="on">تحليل بيت</button><button id="tT">قصيدة كاملة</button></nav>
 <div id="va"><section class="card">
   <div class="io">
     <div><label for="sadr">الصدر</label><textarea id="sadr" spellcheck="false" placeholder="اكتب الشطر الأول هنا"></textarea></div>
     <div><label for="ajuz">العجز</label><textarea id="ajuz" spellcheck="false" placeholder="اكتب الشطر الثاني هنا"></textarea></div>
   </div>
   <div class="btns">
-    <button class="pri" id="go">حلّل البيت</button>
-    <button id="ex">مثال تجريبي</button>
+    <button class="pri" id="go">افحص البيت</button>
+    <button id="ex">مثال</button>
     <button id="clr">مسح</button>
   </div>
-  <p class="hint">اكتب الهمزة (أ) في الكلمات اللي ما هي «ال» التعريف، مثل «ألوم» وليس «الوم»، وأضف التشكيل (الفتحة والضمة والكسرة والسكون والشدّة) في الكلمات الملتبسة، والتحليل يتحدّث مباشرة. اضغط Ctrl + Enter للتحليل السريع.</p>
+  <p class="hint">اكتب عادي بدون تشكيل، والنتيجة تطلع وأنت تكتب. ولو كلمة لها أكثر من نطق، شكّلها (التنوين والشدّة أهم شي).</p>
 </section>
 
 <div id="out"></div></div>
 <div id="vt" hidden>
 <section class="card">
-  <div class="h">علّم الأداة وزناً من قصائد كاملة</div>
-  <label class="lb" for="tn">اسم الوزن</label>
-  <input id="tn" list="tnl" placeholder="مثل: المسحوب">
-  <datalist id="tnl"></datalist>
-  <label class="lb" for="tp">القصيدة: بيت في كل سطر، وافصل بين الصدر والعجز بعلامة / أو * أو ثلاث مسافات. وإذا كان كل شطر في سطر فلا تحتاج فاصلاً.</label>
-  <textarea id="tp" rows="8" spellcheck="false" placeholder="ألصق القصيدة هنا"></textarea>
-  <div class="btns"><button class="pri" id="tgo">حلّل القصيدة</button></div>
+  <div class="h">الصق القصيدة وأفحصها شطر شطر</div>
+  <label class="lb" for="tp">كل بيت بسطر وبين الشطرين علامة /، أو كل شطر بسطر لحاله.</label>
+  <textarea id="tp" rows="8" spellcheck="false" placeholder="الصق القصيدة هنا"></textarea>
+  <div class="btns"><button class="pri" id="tgo">افحص القصيدة</button></div>
   <div id="tr"></div>
 </section>
 <section class="card">
-  <div class="h">ما تعلّمته الأداة</div>
+  <div class="h">اللي علّمته للأداة</div>
   <div id="ml"></div>
-  <div class="btns"><button id="exp">تصدير learned.json</button><button id="imp">استيراد ملف</button><input type="file" id="impf" accept=".json" hidden></div>
-  <p class="hint">التعلّم محفوظ في متصفحك على هذا الجهاز فقط. صدّره وارفع الملف باسم learned.json في نفس مجلد index.html على الـ repo، فيستفيد منه كل من يفتح الموقع.</p>
+  <div class="btns"><button id="exp">احفظه بملف</button><button id="imp">افتح ملف</button><input type="file" id="impf" accept=".json" hidden></div>
+  <p class="hint">هذا محفوظ بمتصفحك بس. لو تبي كل من يفتح الموقع يستفيد منه، احفظه بملف وارفعه باسم learned.json جنب index.html بالمستودع.</p>
 </section>
 </div>
-<footer>يعمل كاملاً داخل المتصفح، بدون خوادم وبدون API.</footer>
+<footer>يشتغل كله داخل متصفحك، وشعرك ما يطلع من جهازك.</footer>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
+(function (root) {
+// نطق الكلمات الشايعة (بدون حركة آخر الكلمة، لأنها تتغير)
+const W = `مِن عَن مَع كَم لَم هَل قَد بَس لَو يَوم فَوق تَحت بَين عِند بَعد قَبل عَقب مِثل غَير حَول دُون كِلّ كُلّ ربّ حَبّ حُبّ هَمّ غَمّ دَمّ خَدّ جَدّ حَدّ شَكّ حَقّ ظَلّ رَدّ شَدّ مَرّ ضَمّ
+لابِدّ لاشَكّ مَرّه عَمّ عَمّي أُمّ ظَنّ سِنّ فَنّ جَوّ نَوّ ضَوّ حَيّ شَيّ مِنّي عَنّي إنّي اِنّي لكِنّي مِنّا عَنّا كِنّه كِنّها كَنّي كِنّك إلّا اِلّا والّا والّى لمّا حَتّى ثِمّ
+قَلب قَلبي قَلبه عَين عَيني عِيني دَمع دَمعي دَمعها رُوح نَفس نَفسي رَاس بَيت بِيت بَيتي دار دَرب دَربه دَربي لَيل لِيل نَوم صِبح شَمس قَمر بَدر نَجم نِجم نَجد بَحر بَرق مُزن غَيث سَيل رِيح ضَيف سَيف خَيل جَيش حَرب قَصر بَرد حَرّ نار جَمر صَبر صَبري هَرج عِلم شَيخ شِيخ طَير ذِيب حَظّ بَخت وَقت وَقتي عُمر عُمري دَهر شَهر جَنب صَدر وَجه
+زَمان زِمان حَبيب حَبيبي غَلا هَوى سَلام كِلام كَلام كَريم غَريب قَريب بَعيد طَويل قِصير كَثير قِليل كِبير صِغير جِديد قِديم جِمال كِتاب مَكتوب
+قال قِلت قالوا يقول جِيت رِحت شِفت كِنت كان صار طار طال راح جاب خَلّ خَلّه خِلّي يَبي يَبغى وَدّي وِدّي وَدّه وَدّك هَيّا يَلا قُم
+أَنا أَنت اِنت هُو هِي حِنّا اِحنا هُم ذا ذِي هذاك ليت لَيت لِيت وَين وِين كِيف كَيف لِيش وِش اِلى إلى عَلى لَها لِها لَه لِه لِي لَك لِك بَها بِها بَه بِه فيه فيها عِلَيه عَليه عَليك عَلَيك عِليها عَليها عَلَيّ إلَيك مَعك مَعه مَعي عِندي عِندك
+اَهل أَهل رَبع رَبعي رَبعه قَوم قَومه عَرَب عَربنا بَدو نِجد شَعب وَطن وَطنّا ثَوب قُرب بُعد حِلم طِيب زَين زِين شَين خَير شَرّ عَيب مَوت حَياه دِنيا دُنيا قَهوه فِنجال دَلّه بِنّ بُنّ
+ذِكر شِعر بَحَر شَرق غَرب شِمال جِنوب أَرض اَرض سِما سَما ما يا لا في ذاك هاك
+يَوم يِوم يَومَين لِيلَه لَيلَه لَيله سَنه سِنه سِنين أَوّل آخر ثاني ثَلاث أَربع خَمس عَشر سِتّ سَبع سُوق خِبز حَليب باب بَرّ بَرّا سَيّاره وَرق رَقم جَوّال أَخوك أَبوي أَخوي كِيلو مَوعد بَعدين بَعدَين نِهايه أُسبوع مِفتاح مُفتاح داخل بارد لازم نِسيت رِجعت أَرسل لقيت وِلقيت`.split(/\s+/);
+const bare = (w) => w.replace(/[\u064B-\u0652\u0670]/g, '');
+const LEX = {};
+for (const w of W) (LEX[bare(w)] = LEX[bare(w)] || []).push(w);
+root.LEX = LEX;
+})(window);
+
+/* محرّك الوزن النبطي: يجرّب كل نطق ممكن للشطر، ويختار الأقرب اللي يركب على البحر.
+   ١ = متحرك، ٠ = ساكن. التكلفة = -log(الاحتمال)، متعلّمة من قصايد معروفة الوزن (COST). */
+(function (root) {
+  const P = 4.6;                      // كلفة الكسر الواحد (حرف زايد أو ناقص أو بغير مكانه)
+  const SUN = new Set('تثدذرزسشصضطظلن');
+  const MARK = /[\u064B-\u0652\u0670]/;
+  const FIX = { هذا: 'هاذا', هذي: 'هاذي', هذه: 'هاذه', هذاك: 'هاذاك', لكن: 'لاكن', ذلك: 'ذالك', طه: 'طاها', بن: 'ابن' };
+
+  function letters(word) {
+    const L = [];
+    for (const ch of word) {
+      if (MARK.test(ch)) {
+        const l = L[L.length - 1]; if (!l) continue;
+        if (ch === '\u0651') l.sh = 1; else if (ch === '\u0652') l.sk = 1; else if (ch <= '\u064D') l.tan = 1; else if (ch !== '\u0670') l.v = 1;
+      } else if (/[\u0621-\u063A\u0641-\u064A]/.test(ch)) L.push({ c: ch });
+    }
+    return L;
+  }
+  const bare = (w) => w.replace(/[^\u0621-\u063A\u0641-\u064A]/g, '');
+
+  const LEX = root.LEX;
+  /** يحط حركات الكلمة المعروفة على حروفها (بعد ما يشيل و/ف/ب/ل/ك و«ال»)، وUSER كلمات علّمها صاحب الموقع */
+  const USER = {};
+  function known(w) {
+    if (MARK.test(w)) return [w];
+    for (const p of ['', 'و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'فال', 'بال', 'كال']) {
+      if (!w.startsWith(p)) continue;
+      const r = w.slice(p.length), k = USER[r] ? [USER[r]] : LEX[r];
+      if (k) return k.map((x) => p + x);
+    }
+    return [w];
+  }
+
+  /** كل حرف مع «صنفه»، والصنف هو اللي يحدد وش ممكن ينطق */
+  function tokens(text) {
+    const words = text.replace(/\u0640/g, '').split(/[^\u0621-\u0652\u0670]+/).filter((w) => bare(w));
+    const T = [];
+    words.forEach((w, wi) => {
+      const b0 = bare(w);
+      const ks = known(w);
+      let L = letters(FIX[b0] && !MARK.test(w) ? FIX[b0] : ks[0]);
+      // أكثر من نطق معروف: الحركة اللي يختلفون فيها تنترك مفتوحة
+      for (const k of ks.slice(1)) letters(k).forEach((l, i) => { for (const f of ['sh', 'sk', 'v']) if (L[i] && !l[f]) delete L[i][f]; });
+      if (ks[0] !== w) L.forEach((l, i) => { if (i < L.length - 1 && !l.sh && !l.sk && !l.v && !l.tan && !/[اىويآ]/.test(l.c) && !/[اىوي]/.test(L[i + 1].c) && i > 0) l.lexsk = 1; });
+      // لفظ الجلالة: ال + لاه
+      const al = b0.match(/^([وفب]?)(الله|لله)$/);
+      if (al) L = [...letters(al[1]), ...letters(al[2] === 'الله' ? 'اللاه' : 'للاه')];
+      const b = L.map((l) => l.c).join('');
+      let art = -1; // وين ألف «ال»
+      if (/^ال../.test(b)) art = 0; else if (/^[وفبك]ال../.test(b)) art = 1;
+      const n = L.length, first = wi === 0;
+      const endLine = wi === words.length - 1;
+      L.forEach((l, i) => {
+        const c = l.c, nx = L[i + 1], pv = L[i - 1], last = i === n - 1;
+        const t = { c, w: wi, word: w, l };
+        if (i === art) t.k = first && i === 0 ? 'artA0' : 'artA';
+        else if (art >= 0 && i === art + 1) { t.k = SUN.has(L[i + 1].c) ? 'artSun' : /[أإآا]/.test(L[i + 1].c) ? 'artH' : 'artL'; }
+        else if (art >= 0 && i === art + 2 && SUN.has(c)) t.k = 'sun';
+        else if (c === 'آ') t.k = 'madda';
+        else if (i === 0 && /[أإا]/.test(c)) t.k = first ? 'hamza0' : 'hamza';
+        else if (art >= 0 && i === art + 2 && /[أإا]/.test(c)) t.k = 'hamza';
+        else if (c === 'ا' || c === 'ى') t.k = last ? (pv && pv.c === 'و' && n >= 4 ? 'waa' : 'alifF') : 'alif';
+        else if (c === 'و' || c === 'ي') {
+          if (i === 0) t.k = 'init';
+          else if (last) t.k = 'wyF';
+          else t.k = nx && /[اىوي]/.test(nx.c) && !(nx.c !== 'ا' && nx.c !== 'ى' && L[i + 2] === undefined && 0) ? 'wyV' : 'wy';
+        } else if (i === 0) t.k = nx && /[اوي]/.test(nx.c) ? (T.length && /[اىوي]/.test(T[T.length - 1].c) ? 'initVV' : 'initV') : 'init';
+        else if (last) t.k = c === 'ه' || c === 'ة' ? 'haF' : 'fin';
+        else t.k = /[اى]/.test(nx.c) ? 'midA' : /[وي]/.test(nx.c) ? 'midW' : 'mid';
+        if (first && i === 0 && t.k.startsWith('init')) t.k = c === 'و' ? 'leadW' : 'lead';
+        if (endLine && last) t.end = 1;
+        T.push(t);
+      });
+    });
+    return T;
+  }
+
+  /* الاحتمالات المبدئية لكل صنف قبل التدريب */
+  const PRIOR = {
+    lead: { 1: 9.3, 0: 0.2, '': 0.5 }, leadW: { 1: 7, '': 3 },
+    artA0: { 1: 9, '': 1 }, artA: { '': 9.5, 1: 0.5 }, artL: { 0: 9.5, 1: 0.5 }, artH: { 0: 6, 1: 4 }, artSun: { '': 10 }, sun: { '01': 9.6, 1: 0.4 },
+    madda: { 10: 10 }, hamza0: { 1: 9.5, '': 0.5 }, hamza: { 1: 7, '': 3 },
+    alif: { 0: 9.6, '': 0.4 }, alifF: { 0: 7, '': 3 }, waa: { '': 10 },
+    wy: { 0: 8, 1: 1.2, '01': 0.8 }, wyV: { 1: 6, '01': 2.5, 0: 1.5 }, wyF: { 0: 7, '': 2, 1: 0.5, 10: 0.5 },
+    init: { 1: 9, 0: 1 }, initV: { 1: 9.7, 0: 0.3 },
+    initVV: { 1: 9, 0: 0.2, '': 0.8 },
+    midA: { 1: 8.6, '01': 1.4 }, midW: { 1: 7.5, '01': 1.2, 0: 1.3 }, mid: { 0: 5, 1: 4, '01': 1 },
+    haF: { 0: 7.5, 1: 1.2, 10: 1.3 }, fin: { 0: 6, 1: 3.4, 10: 0.35, '01': 0.25 },
+  };
+  const TRAINED = {"lead":{"0":5.724,"1":0.011,"":4.808},"leadW":{"1":0.295,"":1.366},"artA0":{"1":0.069,"":2.708},"artA":{"1":4.196,"":0.015},"artL":{"0":0.01,"1":4.654},"artH":{"0":0.829,"1":0.573},"artSun":{"":0},"sun":{"1":4.435,"01":0.012},"madda":{"10":0},"hamza0":{"1":0.029,"":3.555},"hamza":{"1":0.845,"":0.561},"alif":{"0":0.102,"":2.329},"alifF":{"0":0.139,"":2.042},"waa":{"":0},"wy":{"0":0.138,"1":2.787,"01":2.694},"wyV":{"0":1.641,"1":0.384,"01":2.079},"wyF":{"0":0.172,"1":3.567,"10":5.359,"":2.082},"init":{"0":4.605,"1":0.01},"initV":{"0":5.116,"1":0.006},"initVV":{"0":5.594,"1":0.019,"":4.207},"midA":{"1":0.075,"01":2.626},"midW":{"0":2.711,"1":0.221,"01":2.026},"mid":{"0":0.953,"1":0.602,"01":2.713},"haF":{"0":0.333,"1":1.334,"10":3.931},"fin":{"0":0.792,"1":0.64,"10":3.971,"01":7.034}};
+  const toCost = (M) => Object.fromEntries(Object.entries(M).map(([k, o]) => { const s = Object.values(o).reduce((a, b) => a + b, 0); return [k, Object.fromEntries(Object.entries(o).map(([e, v]) => [e, -Math.log(v / s)]))]; }));
+  let COST = TRAINED || toCost(PRIOR);
+
+  function options(t) {
+    const l = t.l, base = COST[t.k];
+    const force = (o) => { const r = { ...Object.fromEntries(Object.entries(base).map(([e, c]) => [e, c + 3.5])) }; for (const e in o) r[e] = o[e]; return r; };
+    if (l.tan) return /[اى]/.test(t.c) ? force({ 0: 0.05 }) : l.sh ? force({ '010': 0.05 }) : force({ 10: 0.1, 1: 2.5 });
+    if (t.k === 'sun' || t.k.startsWith('art')) return base;
+    if (l.sh) return t.k === 'fin' ? force({ 0: 0.5, '01': 1 }) : force({ '01': 0.05, 1: 3 });
+    if (l.sk) return force({ 0: 0.05 });
+    if (l.lexsk) return force({ 0: 0.3, 1: 1.6 });
+    if (t.end && l.v) return force({ 10: 0.1, 0: 1.5 });
+    if (l.v && !/[اىوي]/.test(t.c)) return force({ 1: 0.05, '01': 3 });
+    return base;
+  }
+
+  /** أقل كلفة تركّب الحروف على النمط. يرجّع نطق كل حرف ومواضع الكسر */
+  function fit(T, pat, pen = P) {
+    const n = T.length, m = pat.length, W = m + 1, INF = 1e9;
+    const D = new Float64Array((n + 1) * W).fill(INF), B = new Array((n + 1) * W);
+    D[0] = 0;
+    const relax = (a, b, c, how) => { const v = D[a] + c; if (v < D[b] - 1e-9) { D[b] = v; B[b] = { a, ...how }; } };
+    for (let i = 0; i <= n; i++) {
+      for (let j = 0; j < m; j++) if (D[i * W + j] < INF) relax(i * W + j, i * W + j + 1, pen, { miss: j });
+      if (i === n) break;
+      const O = options(T[i]);
+      for (let j = 0; j <= m; j++) {
+        const a = i * W + j; if (D[a] >= INF) continue;
+        for (const e in O) {
+          // الحرف الأول من المشدّد يركب على «٠» والثاني على «١»، وأي اختلاف كسر
+          const walk = (k, jj, c, bad) => {
+            if (k === e.length) { relax(a, (i + 1) * W + jj, O[e] + c, { e, j, to: jj, bad }); return; }
+            if (jj < m && pat[jj] === e[k]) walk(k + 1, jj + 1, c, bad);
+            else { if (jj < m) walk(k + 1, jj + 1, c + pen, bad + 1); walk(k + 1, jj, c + pen, bad + 1); }
+          };
+          walk(0, j, 0, 0);
+        }
+      }
+    }
+    let p = n * W + m; const read = Array(n), miss = []; let edits = 0;
+    const cost = D[p];
+    while (p > 0 && B[p]) { const b = B[p]; if (b.miss !== undefined) { miss.push([Math.floor(p / W), b.miss]); edits++; } else { read[Math.floor(p / W) - 1] = b; edits += b.bad; } p = b.a; }
+    return { cost, edits, read, miss };
+  }
+
+  const TAF = { فعولن: '11010', مفاعيلن: '1101010', مفاعلن: '110110', فاعلن: '10110', مستفعلن: '1010110', فاعلاتن: '1011010', فعو: '110', عولن: '1010', فعلن: '1010', فاعل: '1010', فا: '10' };
+  const METERS = [
+    ['المسحوب', ['مستفعلن مستفعلن فاعلاتن']],
+    ['الهلالي', ['فعولن مفاعيلن فعولن مفاعلن', 'عولن مفاعيلن فعولن مفاعلن', 'مستفعلن مستفعلن فاعلن فعو']],
+    ['الصخري', ['مفاعيلن مفاعيلن فعولن']],
+    ['الهجيني الطويل', ['فاعلاتن فاعلاتن فاعلن', 'فاعلاتن فاعلاتن فاعلاتن']],
+    ['الهجيني القصير', ['مستفعلن فاعلن فعلن', 'فاعلاتن فعولن']],
+    ['الحداء', ['مستفعلن مستفعلن']],
+    ['الرجد', ['فاعل فاعل فاعل فا']],
+  ].map(([n, v]) => ({ n, v: v.map((t) => ({ taf: t.split(' '), p: t.split(' ').map((x) => TAF[x]).join('') })) }));
+
+  /** الشطر على شكل واحد من البحر، ومع ساكن زايد بآخره (باب، نيشان) */
+  function onForm(T, f) {
+    const a = fit(T, f.p), b = fit(T, f.p + '0'); b.cost += 0.35; // مدّ القافية مسموح
+    const r = b.cost < a.cost ? { ...b, p: f.p + '0' } : { ...a, p: f.p };
+    return { ...r, f };
+  }
+  function shatr(text) {
+    const T = tokens(text); if (!T.length) return null;
+    const by = {};
+    for (const M of METERS) by[M.n] = M.v.map((f) => onForm(T, f)).sort((x, y) => x.cost - y.cost)[0];
+    return { T, by, n: T.length };
+  }
+  /** كلفة البحر نفسه: المسحوب أكثر الشعر، والرجد نادر */
+  const RARE = { المسحوب: 0, الهلالي: 1, 'الهجيني الطويل': 1.2, 'الهجيني القصير': 1.2, الصخري: 1.2, الحداء: 1.2, الرجد: 3.5 };
+  /** ترتيب البحور لمجموعة شطور (بيت أو قصيدة) */
+  function rank(list) {
+    return METERS.map((M) => ({ n: M.n, cost: list.reduce((a, x) => a + Math.min(x.by[M.n].cost, 4 * P), 0) + RARE[M.n] * Math.min(2, list.length) })).sort((a, b) => a.cost - b.cost);
+  }
+  function custom(list) {
+    METERS.splice(7);
+    for (const o of list) if (o && o.n && Array.isArray(o.taf) && o.taf.length && o.taf.every((t) => TAF[t]) && !METERS.some((m) => m.n === o.n)) { METERS.push({ n: o.n, mine: 1, v: [{ taf: o.taf, p: o.taf.map((x) => TAF[x]).join('') }] }); RARE[o.n] = 1; }
+  }
+  /** يدوّر تركيبة التفعيلات اللي تركب على قصيدة بحرها مو بالقائمة */
+  function discover(texts) {
+    const Ts = texts.slice(0, 6).map(tokens), F = ['فعولن', 'مفاعيلن', 'فاعلن', 'مستفعلن', 'فاعلاتن', 'فعلن'];
+    let beam = []; const go = (pre, d) => { if (pre.length >= 2) beam.push(pre); if (d) for (const f of F) go([...pre, f], d - 1); }; go([], 4);
+    const len = Ts.reduce((a, t) => a + t.length, 0) / Ts.length;
+    beam = beam.map((taf) => ({ taf, p: taf.map((x) => TAF[x]).join('') })).filter((f) => f.p.length > len * 0.72 && f.p.length < len * 1.25);
+    for (const n of [1, 2, Ts.length]) { beam.forEach((f) => { f.c = Ts.slice(0, n).reduce((a, T) => a + onForm(T, f).cost, 0); }); beam.sort((a, b) => a.c - b.c); beam.length = Math.min(beam.length, n === 1 ? 250 : 60); }
+    return beam.slice(0, 3).map((f) => f.taf);
+  }
+  root.Mizan = { TAF, custom, discover, rank, USER, tokens, fit, onForm, shatr, METERS, PRIOR, toCost, options, get COST() { return COST; }, set COST(c) { COST = c; }, P };
+})(window);
+
+const $=id=>document.getElementById(id), Z=window.Mizan;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const ea=s=>esc(s).replace(/"/g,'&quot;');
-const DIA=/[\u064B-\u0652]/g, HAS=/[\u064B-\u0652]/;
-const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+const DIA=/[\u064B-\u0652\u0670]/g, HAS=/[\u064B-\u0652]/;
+const ls=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)||JSON.parse(d)}catch(e){return JSON.parse(d)}};
 const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let REMOTE={mz:[],mzw:{}},WD={};
-const loadW=()=>{WD=Object.assign({},REMOTE.mzw||{},ls('mzw','{}'))};
-const fixw=w=>HAS.test(w)?w:(WD[w]||w);
+const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let REMOTE={mz:[],mzw:{}};
+const saved=()=>ls('mz','[]').concat(REMOTE.mz||[]);
+const load=()=>{for(const k in Z.USER)delete Z.USER[k];Object.assign(Z.USER,REMOTE.mzw||{},ls('mzw','{}'));Z.custom(saved())};
 
-/* ───── جدول التفعيلات والبحور (1 = متحرك، 0 = ساكن) ───── */
-const T={'فعولن':'11010','مفاعيلن':'1101010','فاعلن':'10110','مستفعلن':'1010110','فاعلاتن':'1011010','مفاعلتن':'1101110','متفاعلن':'1110110','مفعولات':'1010101'};
-const METERS=[
-['الطويل','فعولن مفاعيلن فعولن مفاعيلن'],['المديد','فاعلاتن فاعلن فاعلاتن'],
-['البسيط','مستفعلن فاعلن مستفعلن فاعلن'],['الوافر','مفاعلتن مفاعلتن فعولن'],
-['الكامل','متفاعلن متفاعلن متفاعلن'],['الهزج','مفاعيلن مفاعيلن'],
-['الرجز','مستفعلن مستفعلن مستفعلن'],['الرمل','فاعلاتن فاعلاتن فاعلاتن'],
-['السريع','مستفعلن مستفعلن فاعلن'],['المنسرح','مستفعلن مفعولات مستفعلن'],['المضارع','مفاعيلن فاعلاتن مفاعيلن'],['المقتضب','مفعولات مستفعلن مستفعلن'],
-['الخفيف','فاعلاتن مستفعلن فاعلاتن'],['المتقارب','فعولن فعولن فعولن فعولن'],
-['المتدارك','فاعلن فاعلن فاعلن فاعلن'],['المجتث','مستفعلن فاعلاتن']
-].map(([n,t])=>{const taf=t.split(' ');let o=0;const offs=taf.map(x=>{const s=o;o+=T[x].length;return s});const p=taf.map(x=>T[x]).join('');return{n,taf,offs,p,ps:[p]}});
-
-/* ───── طبقة النطق ───── */
-const SH=new Set('تثدذرزسشصضطظلن');
-const PRON={به:'ي',له:'و',فيه:'ي',منه:'و',عنه:'و',عليه:'ي',إليه:'ي',اليه:'ي',معه:'و'};
-const INS={هذا:[1],هذه:[1],ذلك:[1],لكن:[1],الله:[3],الرحمن:[5],إله:[2],اله:[2],طه:[1],هكذا:[1],أولئك:[4],اولئك:[4],هؤلاء:[1]};
-
-function parse(w){
-  const L=[];
-  for(const ch of w){
-    if(/[\u064B-\u0652]/.test(ch)){
-      const l=L[L.length-1]; if(!l)continue;
-      if(ch==='\u0652')l.sk=1; else if(ch==='\u0651')l.sh=1; else if('\u064B\u064C\u064D'.includes(ch))l.tan=1; else l.v=1;
-    }else if(/[\u0621-\u064A]/.test(ch))L.push({c:ch});
-  }
-  return L;
-}
-
-function units(raw){
-  const L=parse(raw); if(!L.length)return null;
-  const key=L.map(l=>l.c).join('').replace(/ى/g,'ي').replace(/ة/g,'ه');
-  if(INS[key])[...INS[key]].reverse().forEach(i=>L.splice(i,0,{c:'ا',x:1}));
-  const n=L.length, art=L[0].c==='ا'&&L[1]&&L[1].c==='ل'&&n>2&&!L[0].x;
-  const U=[];
-  for(let i=0;i<n;i++){
-    const l=L[i],c=l.c,nx=L[i+1],pv=L[i-1],last=i===n-1;
-    if(art&&i===0){U.push({c,k:1,w:1});continue}
-    if(art&&i===1){U.push(SH.has(L[2].c)?{c,k:null,t:'s',n:'لام شمسية: تُكتب ولا تُنطق'}:{c,k:0});continue}
-    if(art&&i===2&&SH.has(c)){U.push({c,k:0},{c,k:1});continue}
-    if(l.x){U.push({c,k:0,t:'x',n:'ألف تُنطق ولا تُكتب'});continue}
-    if(c==='آ'){U.push({c:'أ',k:1},{c:'ا',k:0,t:'m'});continue}
-    if(last&&c==='ا'&&pv&&pv.c==='و'&&n>=4&&!l.v){U.push({c,k:null,t:'s',n:'ألف الجماعة: تُكتب ولا تُنطق'});continue}
-    const al=c==='ا'||c==='ى', wy=c==='و'||c==='ي';
-    const wawa=c==='و'&&i===n-2&&nx&&nx.c==='ا'&&n>=4;
-    if(!l.v&&!l.sh&&i>0&&((al)||(wy&&!(nx&&nx.c==='ا'))||wawa)){U.push({c,k:0,t:'m'});continue}
-    if(l.sh){U.push({c,k:0},{c,k:(l.v||!last)?1:0})}
-    else U.push({c,k:l.sk?0:(l.v?1:(last?0:1))});
-    if(l.tan){U[U.length-1].k=1;U.push({c:'ن',k:0,t:'x',n:'تنوين: نون تُنطق ولا تُكتب'})}
-  }
-  if(PRON[key]){
-    const e=U.filter(u=>u.k!==null); e[e.length-1].k=1;
-    U.push({c:PRON[key],k:0,t:'x',n:'إشباع هاء الضمير: حرف مدّ يُنطق ولا يُكتب'});
-  }
+/* ───── من الحروف المحاذاة إلى وحدات تنعرض ───── */
+const SAY={artA:'ألف «ال» ما تنطق وسط الكلام',artSun:'لام شمسية: تنكتب وما تنطق',hamza:'همزة خفيفة: ما تنطق هنا',waa:'ألف الجماعة: تنكتب وما تنطق'};
+function view(x,r){
+  const U=[],missAt={};r.miss.forEach(([i,j])=>(missAt[i]=missAt[i]||[]).push(j));
+  x.T.forEach((t,i)=>{
+    (missAt[i]||[]).forEach(j=>U.push({gap:1,j,w:t.w}));
+    const b=r.read[i],e=b.e,bad=b.bad>0,w=t.w;
+    if(e===''){
+      let n=SAY[t.k];
+      if(!n)n=/^(alif|wy)/.test(t.k)?'حرف مد ينخطف هنا وما يطوّل':/^(lead|init)/.test(t.k)?'ينقال ساكن مع اللي بعده':'ما ينطق هنا';
+      U.push({c:t.c,k:null,j:b.j,w,n});return}
+    if(t.k==='madda'){U.push({c:'أ',k:1,j:b.j,w,bad},{c:'ا',k:0,j:b.j+1,w,bad});return}
+    [...e].forEach((q,z)=>{
+      const u={c:t.c,k:+q,j:Math.min(b.j+z,r.p.length-1),w,bad};
+      if(e==='10'&&z===1){u.c=t.l.tan?'ن':t.c==='ه'?'و':t.l.v||t.end?'ي':'ن';u.x=1;u.n=t.l.tan||!t.end?'تنوين: ينطق نون وما ينكتب':'حركة آخر الشطر تمتد وتصير حرف مد'}
+      if(e==='01'&&z===0&&!t.l.sh)u.n=t.k==='sun'?null:'حرف مشدد: ينحسب حرفين';
+      U.push(u)});
+  });
+  (missAt[x.T.length]||[]).forEach(j=>U.push({gap:1,j,w:x.T[x.T.length-1].w}));
   return U;
 }
+const wordsOf=x=>{const o=[];x.T.forEach(t=>o[t.w]=t.word);return o};
+function badWords(x,r){const w=wordsOf(x),s=new Set();view(x,r).forEach(u=>{if(u.gap||u.bad)s.add(u.w)});return[...s].sort((a,b)=>a-b).map(i=>w[i])}
 
-function analyze(txt){
-  const ws=txt.trim().split(/\s+/).filter(Boolean).map(w=>({w,U:units(fixw(w))})).filter(o=>o.U);
-  ws.forEach((o,wi)=>{
-    const w=o.U.find(u=>u.w); if(!w)return;
-    let p=null;
-    for(let a=wi-1;a>=0&&!p;a--)for(let b=ws[a].U.length-1;b>=0;b--)if(ws[a].U[b].k!==null){p=ws[a].U[b];break}
-    if(!p)return;
-    w.k=null;w.t='s';w.n='همزة الوصل: تُكتب ولا تُنطق';
-    if(p.k===0){if(p.t==='m'){p.k=null;p.t='s';p.n='مدّ يُختصر قبل «ال»'}else p.k=1}
-  });
-  const pat=ws.flatMap(o=>o.U).filter(u=>u.k!==null).map(u=>u.k).join('');
-  return{ws,pat};
-}
-
-/* ───── المطابقة والمحاذاة ───── */
-const EMPTY={score:0,ops:[],mi:[],miss:{}};
-function align(p,m){
-  const n=p.length,k=m.length,D=[];
-  for(let i=0;i<=n;i++){D[i]=[];for(let j=0;j<=k;j++)D[i][j]=i===0?j:(j===0?i:0)}
-  for(let i=1;i<=n;i++)for(let j=1;j<=k;j++)
-    D[i][j]=Math.min(D[i-1][j-1]+(p[i-1]===m[j-1]?0:1),D[i-1][j]+1,D[i][j-1]+1);
-  let bj=0,bs=1e9;
-  for(let j=0;j<=k;j++){const s=D[n][j]+0.25*(k-j);if(s<bs){bs=s;bj=j}}
-  const ops=Array(n).fill('ok'),mi=Array(n).fill(0),miss={};
-  let i=n,j=bj;
-  while(i>0||j>0){
-    if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(p[i-1]===m[j-1]?0:1)){ops[i-1]=p[i-1]===m[j-1]?'ok':'sub';mi[i-1]=j-1;i--;j--}
-    else if(i>0&&D[i][j]===D[i-1][j]+1){ops[i-1]='extra';mi[i-1]=Math.max(j-1,0);i--}
-    else{miss[i]=(miss[i]||0)+1;j--}
-  }
-  return{score:bs,ops,mi,miss};
-}
-
-/* ───── أوزان محفوظة: بذرة + ما يعتمده المستخدم ───── */
-const SEED=[['المسحوب','ما الوم عين تصطفق بعض الاحيان','شافت غرايل الزمان الغريبة'],['المسحوب','ما ألوم عين تصطفق بعض الأحيان','شافت غرايل الزمان الغريبة']];
-function customs(){
-  let st=[];try{st=JSON.parse(localStorage.getItem('mz')||'[]')}catch(e){}
-  st=st.concat(REMOTE.mz||[]);
-  const map={};
-  SEED.forEach(([n,a,b])=>{(map[n]=map[n]||[]).push(analyze(a).pat,analyze(b).pat)});
-  st.forEach(o=>{(map[o.n]=map[o.n]||[]).push(...o.ps)});
-  return Object.entries(map).map(([n,ps])=>({n,taf:[n],offs:[0],ps:[...new Set(ps)],c:1}));
+/** لو حذف كلمة وحدة يوزن الشطر، يرجّعها */
+function extraWord(text,m){
+  const w=text.trim().split(/\s+/);if(w.length<3)return null;let b=null;
+  w.forEach((_,i)=>{const x=Z.shatr(w.filter((_,j)=>j!==i).join(' '));if(!x)return;const r=x.by[m];if(!r.edits&&r.cost/x.n<.62&&(!b||r.cost/x.n<b.c))b={c:r.cost/x.n,w:w[i]}});
+  return b&&b.w;
 }
 
 /* ───── القافية ───── */
-function rhyme(ws){
-  const o=ws[ws.length-1]; if(!o)return null;
-  const c=o.U.filter(u=>u.k!==null); if(!c.length)return null;
-  const md=u=>u.t==='m'||(u.t==='x'&&'وي'.includes(u.c)&&u.n.startsWith('إشباع'));
-  let i=c.length-1;const r={};
-  if(md(c[i])&&i>0){r.wasl=c[i].c;i--}
-  r.rawiy=c[i].c;
-  if(i>0&&md(c[i-1]))r.radf=c[i-1].c;
+function rhyme(text){
+  const w=text.trim().replace(DIA,'').replace(/[^\u0621-\u064A\s]/g,'').split(/\s+/).pop()||'';
+  const c=[...w];if(c.length<2)return null;
+  const L='اىوي',r={};let i=c.length-1;
+  if('هة'.includes(c[i])&&!L.includes(c[i-1])){r.wasl='ه';i--}
+  else if(L.includes(c[i])){r.wasl=c[i]==='ى'?'ا':c[i];i--}
+  r.rawiy=c[i]==='ة'?'ه':c[i];
+  if(i>0&&L.includes(c[i-1]))r.radf=c[i-1];
   return r;
 }
+const rkey=r=>r?r.rawiy+(r.wasl||''):'';
 
 /* ───── العرض ───── */
-let A,B,S,sel=0;
-const badList=(a,al)=>a.ws.flatMap(o=>o.U).filter(u=>u.k!==null).map((u,i)=>al.ops[i]!=='ok'?u.c:null).filter(Boolean);
-const missCount=al=>Object.values(al.miss).reduce((p,q)=>p+q,0);
-
-function shatr(title,a,al,m){
-  if(!a.pat)return'';
-  let ci=0,h='',gc=-1,open=false;
-  const grp=i=>{let g=0;m.offs.forEach((o,q)=>{if(o<=al.mi[i])g=q});return g};
-  const close=()=>{if(open)h+='</div><span class="gl">'+m.taf[gc]+'</span></div>'};
-  const start=g=>{close();gc=g;open=true;h+='<div class="g"><div class="gs">'};
-  a.ws.forEach(o=>o.U.forEach((u,ui)=>{
-    const we=ui===o.U.length-1?' we':'';
-    if(u.k===null){if(!open)start(0);h+='<div class="u sl'+we+'"><b>'+esc(u.c)+'</b><i></i></div>';return}
-    const g=grp(ci);
-    if(!open||g!==gc)start(g);
-    if(al.miss[ci])h+='<span class="ms" title="ينقص مقطع هنا">⌀</span>';
-    h+='<div class="u k'+u.k+(al.ops[ci]!=='ok'?' bad':'')+(u.t==='x'?' xx':'')+we+'"><b>'+esc(u.c)+'</b><i></i></div>';
-    ci++;
-  }));
-  if(al.miss[ci])h+='<span class="ms" title="ينقص مقطع هنا">⌀</span>';
-  close();
-  const said=a.ws.map(o=>o.U.filter(u=>u.k!==null).map(u=>u.c).join('')).join(' ');
-  return '<section class="card"><div class="h">'+title+'</div><div class="row">'+h+'</div>'+
-    '<div class="pron">المنطوق: '+esc(said)+'</div><div class="pat">'+a.pat.replace(/1/g,'/').replace(/0/g,'o')+'</div></section>';
-}
-
-function notes(){
-  const li=[];
-  [['الصدر',A],['العجز',B]].forEach(([t,a])=>a.ws.forEach(o=>{
-    const seen=new Set();
-    o.U.forEach(u=>{if(u.n&&!seen.has(u.n)){seen.add(u.n);li.push('<li><b>'+esc(o.w)+'</b> ('+t+'): '+u.n+'</li>')}});
-  }));
-  return li.length?'<ul class="notes">'+li.join('')+'</ul>':'<p class="hint" style="margin:0">لا توجد حروف صامتة أو مزيدة في هذا البيت.</p>';
-}
-
-function draw(){
-  const s=S[sel],m=s.m,tot=A.pat.length+B.pat.length;
-  const pct=Math.max(0,Math.round(100*(1-s.t/(tot||1))));
-  const bx=badList(A,s.x),by=badList(B,s.y),ms=missCount(s.x)+missCount(s.y),nb=bx.length+by.length+ms;
-  const st=nb===0?['سليم','var(--ok)']:nb<=2?['مقبول مع تسامح','var(--warn)']:['مكسور','var(--bad)'];
-  let det='';
-  if(nb){
-    det='<p class="hint">مواضع الخلل: '+
-      (bx.length?'الصدر ‹'+bx.map(esc).join(' ')+'› ':'')+(by.length?'العجز ‹'+by.map(esc).join(' ')+'› ':'')+
-      (ms?'، وفيه '+ms+' مقطع ناقص (⌀). ':'')+'جرّب تعديل التشكيل أو الكلمة عند هذه المواضع.</p>';
-  }
-  const rA=rhyme(A.ws),rB=rhyme(B.ws);
-  const rc=(l,v)=>v?'<div><span>'+l+'</span><b>'+esc(v)+'</b></div>':'';
-  const rh=rB?rc('الردف',rB.radf)+rc('الروي',rB.rawiy)+rc('الوصل',rB.wasl):'';
-  const tas=rA&&rB&&rA.rawiy===rB.rawiy?'<span class="badge" style="color:var(--gold2)">مُصرَّع</span>':'';
-  $('out').innerHTML=
-   '<section class="card"><div class="hero"><div><div class="mname">'+m.n+'</div><div class="taf">'+(m.c?'وزن محفوظ من أبيات اعتمدتها':m.taf.join('  '))+'</div>'+
-   '<span class="badge" style="color:'+st[1]+'">'+st[0]+'</span></div><div class="pct">'+pct+'٪<small>درجة التطابق</small></div></div>'+
-   det+'<div class="cands">'+S.slice(0,4).map((q,i)=>'<button data-i="'+i+'" class="'+(i===sel?'on':'')+'">'+q.m.n+'</button>').join('')+'</div>'+
-   '<div class="tools"><button id="sv">اعتمد هذا البيت كوزن</button><button id="rs">حذف أوزاني المحفوظة</button></div>'+
-   '<div class="leg"><span><i style="background:var(--gold)"></i>متحرك</span><span><i style="border:2px solid var(--blue)"></i>ساكن</span>'+
-   '<span><i style="background:var(--bad)"></i>موضع الكسر</span><span>حرف مشطوب: يُكتب ولا يُنطق</span><span>حرف بإطار متقطع: يُنطق ولا يُكتب</span></div></section>'+
-   shatr('الصدر',A,s.x,m)+shatr('العجز',B,s.y,m)+
-   '<section class="card"><div class="h">الحروف بين الكتابة والنطق</div>'+notes()+'</section>'+
-   (rh?'<section class="card"><div class="h">القافية '+tas+'</div><div class="rh">'+rh+'</div></section>':'');
-  $('out').querySelectorAll('.cands button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});
-  $('sv').onclick=()=>{
-    const n=(prompt('اسم الوزن (مثل: المسحوب، الهلالي، السامري)')||'').trim(); if(!n)return;
-    let st=[];try{st=JSON.parse(localStorage.getItem('mz')||'[]')}catch(e){}
-    st.push({n,ps:[A.pat,B.pat].filter(Boolean)});
-    try{localStorage.setItem('mz',JSON.stringify(st))}catch(e){}
-    run();
-  };
-  $('rs').onclick=()=>{if(confirm('حذف كل الأوزان التي اعتمدتها؟')){try{localStorage.removeItem('mz')}catch(e){}run()}};
-}
-
-function run(){
-  A=analyze($('sadr').value);B=analyze($('ajuz').value);
-  if(!A.pat&&!B.pat){$('out').innerHTML='<section class="card"><p class="hint" style="margin:0">اكتب شطراً واحداً على الأقل ثم اضغط «حلّل البيت».</p></section>';return}
-  const best=(pat,m)=>pat?m.ps.map(p=>align(pat,p)).sort((a,b)=>a.score-b.score)[0]:EMPTY;
-  S=customs().concat(METERS).map(m=>{const x=best(A.pat,m),y=best(B.pat,m);return{m,x,y,t:x.score+y.score}}).sort((p,q)=>p.t-q.t);
-  sel=0;draw();
-}
-
-
-/* ───── التدريب على قصائد ───── */
-function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
-  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-const splitPoem=t=>t.split(/\n/).flatMap(l=>l.split(/\s*[*\/|]\s*|\s{3,}|\t+|\s*\.{3,}\s*|…/)).map(x=>x.trim()).filter(Boolean);
-let ROWS=[];
-function score(){
-  ROWS.forEach((r,i)=>{
-    if(!r.pat){r.d=99;return}
-    let s=0,c=0;ROWS.forEach((q,j)=>{if(i!==j&&q.pat){s+=lev(r.pat,q.pat);c++}});
-    r.d=c?s/c:0;
+let X=[],S=[],sel=0;
+const NAMES=['الصدر','العجز'];
+function shatr(title,x,r){
+  const f=r.f;let o=0;const ends=f.taf.map((t,i)=>o+=Z.TAF[t].length);
+  const grp=j=>{const g=ends.findIndex(e=>j<e);return g<0?ends.length-1:g};
+  let h='',gc=-1;const U=view(x,r);
+  U.forEach((u,i)=>{
+    const g=Math.max(gc,grp(u.j));
+    if(g!==gc){if(gc>=0)h+='</div><span class="gl">'+f.taf[gc]+'</span></div>';gc=g;h+='<div class="g"><div class="gs">'}
+    if(u.gap){h+='<span class="ms" title="ناقص حرف هنا">⌀</span>';return}
+    const we=U[i+1]&&U[i+1].w!==u.w?' we':'';
+    h+=u.k===null?'<div class="u sl'+we+'"><b>'+esc(u.c)+'</b><i></i></div>':'<div class="u k'+u.k+(u.bad?' bad':'')+(u.x?' xx':'')+we+'"><b>'+esc(u.c)+'</b><i></i></div>';
   });
-  const ds=ROWS.map(r=>r.d).filter(d=>d<99).sort((a,b)=>a-b),med=ds[Math.floor(ds.length/2)]||0;
-  ROWS.forEach(r=>{r.out=r.d>med+Math.max(2,med*.6);if(!r.man)r.inc=!r.out&&!!r.pat});
+  if(gc>=0)h+='</div><span class="gl">'+f.taf[gc]+'</span></div>';
+  const say=[];U.forEach(u=>{if(!u.gap&&u.k!==null)say[u.w]=(say[u.w]||'')+u.c});
+  return '<section class="card"><div class="h">'+title+(r.edits?' <span class="bw">فيه كسر</span>':'')+'</div><div class="row">'+h+'</div><div class="pron">ينقال: '+esc(say.filter(Boolean).join(' '))+'</div></section>';
 }
-function addW(k,w){const l=ls('mzw','{}');l[k]=w;ss('mzw',l);loadW()}
-function rend(){
-  const inc=ROWS.filter(r=>r.inc),u=new Set(inc.map(r=>r.pat));
-  if(!ROWS.length){$('tr').innerHTML='';return}
-  $('tr').innerHTML='<p class="hint">'+ROWS.length+' شطراً، المعتمد منها '+inc.length+' ('+u.size+' نمطاً مختلفاً). الأشطر المظلّلة بالأحمر بعيدة عن بقية القصيدة، وغالباً فيها كسر أو تشكيل ناقص. صحّحها بالتشكيل داخل الخانة، أو اتركها مستبعدة.</p>'+
-   '<div style="overflow-x:auto"><table class="tb">'+ROWS.map((r,i)=>
-    '<tr class="'+(r.out?'out':'')+'"><td><input type="checkbox" data-c="'+i+'" '+(r.inc?'checked':'')+' aria-label="اعتماد الشطر"></td>'+
-    '<td><input class="t" data-t="'+i+'" value="'+ea(r.text)+'"><div class="pat">'+(r.pat||'').replace(/1/g,'/').replace(/0/g,'o')+'</div></td>'+
-    '<td class="fl">'+(r.out?'بعيد عن الباقي':'')+'</td></tr>').join('')+'</table></div>'+
-   '<div class="btns"><button class="pri" id="tsv">احفظ '+u.size+' نمطاً في الوزن</button></div>';
-  $('tr').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{const r=ROWS[+c.dataset.c];r.inc=c.checked;r.man=true;rend()});
+/* حكم الشطر: سليم، أو يحتاج نطق غريب، أو مكسور */
+const ODD=.63;
+const verdict=(x,r)=>r.edits?2:r.cost/x.n>ODD?1:0;
+
+function notes(m){
+  const li=[];
+  X.forEach((x,i)=>{if(!x)return;const w=wordsOf(x),seen=new Set();view(x,x.by[m]).forEach(u=>{const k=u.w+u.n;if(u.n&&!seen.has(k)){seen.add(k);li.push('<li><b>'+esc(w[u.w])+'</b>: '+u.n+'</li>')}})});
+  return li.length?'<ul class="notes">'+li.join('')+'</ul>':'<p class="hint" style="margin:0">كل الحروف تنطق مثل ما انكتبت.</p>';
+}
+function draw(){
+  const m=S[sel].n,on=X.map((x,i)=>x&&[x,x.by[m],i]).filter(Boolean);
+  const nb=on.reduce((a,[,r])=>a+r.edits,0),odd=on.some(([x,r])=>verdict(x,r)===1);
+  const lost=sel===0&&nb>=2*on.length;
+  const st=lost?['ما يركب على بحر','var(--bad)']:nb?['مكسور','var(--bad)']:odd?['يركب بس نطقه متكلّف','var(--warn)']:['موزون','var(--ok)'];
+  let det='';
+  if(lost)det='هالكلام ما يمشي على بحر نبطي من اللي أعرفها. أقربها له '+esc(m)+'.';
+  else if(nb)det=on.filter(([,r])=>r.edits).map(([x,r,i])=>{const z=extraWord($(i?'ajuz':'sadr').value,m);return 'الخلل ب'+NAMES[i]+' حول: <b class="bw">'+badWords(x,r).map(esc).join('، ')+'</b>'+(z?'. لو تشيل «<b>'+esc(z)+'</b>» ينوزن':'')}).join('<br>')+'<br>جرّب تغيّر الكلمة، أو شكّلها لو نطقها غير اللي تحت.';
+  else if(odd)det='راجع «ينقال» تحت: لو ما تنطقه كذا، فالبيت فيه كسر.';
+  if(on.length===1)det+=(det?'<br>':'')+'بشطر واحد يصعب التفريق بين البحور. اكتب الشطرين عشان يصير أدق.';
+  const R=['sadr','ajuz'].map(i=>rhyme($(i).value)),rc=(l,v)=>v?'<div><span>'+l+'</span><b>'+esc(v)+'</b></div>':'';
+  const rh=R.map((r,i)=>r?'<div class="rl">قافية '+NAMES[i]+'</div><div class="rh">'+rc('الردف',r.radf)+rc('الروي',r.rawiy)+rc('الوصل',r.wasl)+'</div>':'').join('');
+  const form=on[0][1].f;
+  $('out').innerHTML='<section class="card"><div class="hero"><div><div class="mname">'+esc(m)+'</div><div class="taf">'+form.taf.join('  ')+'</div></div>'+
+   '<span class="badge" style="color:'+st[1]+'">'+st[0]+'</span></div>'+(det?'<p class="det">'+det+'</p>':'')+
+   '<div class="cands"><span class="gl">جرّبه على:</span>'+S.slice(0,4).map((q,i)=>'<button data-i="'+i+'" class="'+(i===sel?'on':'')+'">'+esc(q.n)+'</button>').join('')+'</div>'+
+   '<div class="leg"><span><i style="background:var(--gold)"></i>متحرك</span><span><i style="border:2px solid var(--blue)"></i>ساكن</span><span><i style="background:var(--bad)"></i>كسر</span><span>⌀ ناقص حرف</span><span>المشطوب ما ينطق</span></div></section>'+
+   on.map(([x,r,i])=>shatr(NAMES[i],x,r)).join('')+
+   '<section class="card"><div class="h">الحروف بين الكتابة والنطق</div>'+notes(m)+'</section>'+(rh?'<section class="card"><div class="h">القافية</div>'+rh+'</section>':'');
+  $('out').querySelectorAll('.cands button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});
+}
+function run(){
+  const s=splitPoem($('sadr').value);
+  if(s.length===2&&!$('ajuz').value.trim()){$('sadr').value=s[0];$('ajuz').value=s[1]}
+  X=[Z.shatr($('sadr').value),Z.shatr($('ajuz').value)];
+  if(!X[0]&&!X[1]){$('out').innerHTML='';return}
+  S=Z.rank(X.filter(Boolean));sel=0;draw();
+}
+
+/* ───── قصيدة كاملة ───── */
+const splitPoem=t=>t.split(/\n/).flatMap(l=>l.split(/\s*[*\/|=]+\s*|\s{3,}|\t+|\s*\.{3,}\s*|…/)).map(x=>x.trim()).filter(x=>/[\u0621-\u064A]/.test(x));
+let ROWS=[];
+function addW(k,w){const l=ls('mzw','{}');l[k]=w;ss('mzw',l);load()}
+function poem(){
+  if(!ROWS.length){$('tr').innerHTML='<p class="hint">الصق القصيدة أول.</p>';return}
+  ROWS.forEach(r=>r.x=Z.shatr(r.text));
+  const k=Z.rank(ROWS.map(r=>r.x)),m=k[0].n,c=[0,0,0];
+  ROWS.forEach(r=>{r.r=r.x.by[m];r.v=verdict(r.x,r.r);c[r.v]++});
+  // القافية الغالبة للصدور والأعجاز
+  const top=s=>{const q={};ROWS.forEach((r,i)=>{if(i%2===s){const z=rkey(rhyme(r.text));q[z]=(q[z]||0)+1}});return Object.entries(q).sort((a,b)=>b[1]-a[1])[0]||['',0]};
+  const tp=[top(0),top(1)],cnt=[Math.ceil(ROWS.length/2),Math.floor(ROWS.length/2)];
+  const off=(r,i)=>{const s=i%2;return cnt[s]>=3&&tp[s][1]/cnt[s]>=.6&&rkey(rhyme(r.text))!==tp[s][0]};
+  const mean=ROWS.reduce((a,r)=>a+r.r.cost/r.x.n,0)/ROWS.length,none=ROWS.length>=3&&(c[2]>ROWS.length*.6||mean>.55);
+  $('tr').innerHTML='<div class="hero" style="margin-top:18px"><div><div class="mname">'+(none?'بحر ما أعرفه':esc(m))+'</div><div class="taf">'+(none?'أقرب شي له: '+esc(m):ROWS[0].r.f.taf.join('  '))+'</div></div></div>'+
+   '<p class="det">'+(none?'القصيدة ما تمشي على البحور اللي أعرفها. ':'')+(none?'':num(ROWS.length)+' شطر: '+(num(c[0]+c[1])+' يركب')+(c[2]?'، و<b class="bw">'+num(c[2])+' فيه كسر</b>':'، وما فيه كسر')+'.')+(c[2]?' لو الكسر من نطق الكلمة، شكّلها داخل الخانة وأحفظها لك.':'')+'</p>'+
+   '<div class="pl">'+ROWS.map((r,i)=>'<div class="pr'+(i%2?' aj':'')+(r.v===2?' out':'')+'"><input class="t" data-t="'+i+'" value="'+ea(r.text)+'" aria-label="شطر '+(i+1)+'">'+
+     (r.v===2?'<span class="fl">حول: '+badWords(r.x,r.r).map(esc).join('، ')+'</span>':r.v===1?'<span class="fl w">نطقه متكلّف</span>':'')+(off(r,i)?'<span class="fl w">قافيته غير عن الباقي</span>':'')+'</div>').join('')+'</div>'+
+   (none?'<div class="new"><div class="h">علّمني هالبحر</div><label class="lb" for="tn">اسمه</label><input id="tn" placeholder="مثل: السامري"><div class="btns"><button class="pri" id="tsv">استخرج تفعيلاته من القصيدة</button></div><div id="tc"></div></div>':'');
   $('tr').querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{
     const r=ROWS[+inp.dataset.t],old=r.text.split(/\s+/),nw=inp.value.trim().split(/\s+/);
-    nw.forEach((w,k)=>{const o=old[k];if(o&&HAS.test(w)&&!HAS.test(o)&&w.replace(DIA,'')===o)addW(o,w)});
-    r.text=inp.value.trim();r.pat=analyze(r.text).pat;r.man=false;score();rend();
+    nw.forEach((w,q)=>{const o=old[q];if(o&&HAS.test(w)&&!HAS.test(o)&&w.replace(DIA,'')===o)addW(o,w)});
+    if(inp.value.trim())r.text=inp.value.trim();else ROWS.splice(+inp.dataset.t,1);
+    poem();mylist();
   });
-  $('tsv').onclick=()=>{
-    const n=$('tn').value.trim();
-    if(!n){alert('اكتب اسم الوزن أولاً');return}
-    if(!u.size)return;
-    const st=ls('mz','[]');st.push({n,ps:[...u]});ss('mz',st);
-    $('tr').innerHTML='<p class="hint" style="color:var(--ok)">حُفظ '+u.size+' نمطاً تحت «'+esc(n)+'». جرّب بيتاً من نفس الوزن في تبويب التحليل.</p>';
-    ROWS=[];mylist();
+  if($('tsv'))$('tsv').onclick=()=>{
+    const n=$('tn').value.trim();if(!n){$('tn').focus();return}
+    $('tc').innerHTML='<p class="hint">أجرّب التفعيلات…</p>';
+    setTimeout(()=>{const o=Z.discover(ROWS.map(r=>r.text));
+      if(!o.length){$('tc').innerHTML='<p class="hint">ما لقيت تفعيلات تركب عليها. الشطور طويلة أو مختلفة عن بعض.</p>';return}
+      $('tc').innerHTML='<p class="hint">اختر اللي يمشي على لحنها:</p><div class="cands">'+o.map((t,i)=>'<button data-o="'+i+'">'+t.join(' ')+'</button>').join('')+'</div>';
+      $('tc').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ss('mz',ls('mz','[]').filter(q=>!(q.taf&&q.n===n)).concat({n,taf:o[+b.dataset.o]}));load();poem();mylist()})},30);
   };
 }
 function mylist(){
-  const m={};ls('mz','[]').forEach(o=>{(m[o.n]=m[o.n]||new Set());o.ps.forEach(p=>m[o.n].add(p))});
-  const nw=Object.keys(ls('mzw','{}')).length;
-  $('tnl').innerHTML=[...new Set(['المسحوب',...Object.keys(m)])].map(n=>'<option value="'+ea(n)+'">').join('');
-  $('ml').innerHTML=(Object.keys(m).length?Object.entries(m).map(([n,q])=>'<div class="mrow"><span><b>'+esc(n)+'</b>: '+q.size+' نمطاً</span><button data-n="'+ea(n)+'">حذف</button></div>').join(''):'<p class="hint" style="margin:0">ما اعتمدت أوزاناً بعد.</p>')+
-    '<div class="mrow"><span>كلمات مشكّلة محفوظة: '+nw+'</span>'+(nw?'<button id="cw">مسح</button>':'')+'</div>';
-  $('ml').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ss('mz',ls('mz','[]').filter(o=>o.n!==b.dataset.n));mylist()});
-  if($('cw'))$('cw').onclick=()=>{ss('mzw',{});loadW();mylist()};
+  const st=ls('mz','[]'),mine=st.filter(o=>o.taf),w=ls('mzw','{}'),nw=Object.keys(w).length,old=st.length-mine.length;
+  $('ml').innerHTML=mine.map(o=>'<div class="mrow"><span><b>'+esc(o.n)+'</b>: '+o.taf.map(esc).join(' ')+'</span><button data-n="'+ea(o.n)+'">حذف</button></div>').join('')+
+   '<div class="mrow"><span>كلمات شكّلتها: '+num(nw)+'</span>'+(nw?'<button id="cw">مسح</button>':'')+'</div>'+
+   (old?'<p class="hint">عندك '+num(old)+' من أنماط النسخة القديمة. محفوظة، بس الفحص الجديد ما يحتاجها.</p>':'');
+  $('ml').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ss('mz',ls('mz','[]').filter(o=>!(o.taf&&o.n===b.dataset.n)));load();mylist()});
+  if($('cw'))$('cw').onclick=()=>{if(confirm('أمسح كل الكلمات اللي شكّلتها؟')){ss('mzw',{});load();mylist()}};
 }
-$('tgo').onclick=()=>{ROWS=splitPoem($('tp').value).map(t=>({text:t,pat:analyze(t).pat}));score();rend()};
-$('exp').onclick=()=>{
-  const m={};ls('mz','[]').forEach(o=>{(m[o.n]=m[o.n]||new Set());o.ps.forEach(p=>m[o.n].add(p))});
-  const j={mz:Object.entries(m).map(([n,q])=>({n,ps:[...q]})),mzw:ls('mzw','{}')};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='learned.json';a.click();
-};
+$('tgo').onclick=()=>{ROWS=splitPoem($('tp').value).map(text=>({text}));poem()};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({mz:ls('mz','[]'),mzw:ls('mzw','{}')})],{type:'application/json'}));a.download='learned.json';a.click()};
 $('imp').onclick=()=>$('impf').click();
 $('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{try{const j=JSON.parse(t);ss('mz',ls('mz','[]').concat(j.mz||[]));ss('mzw',Object.assign(ls('mzw','{}'),j.mzw||{}));loadW();mylist()}catch(err){alert('الملف غير صالح')}})};
+  f.text().then(t=>{try{const j=JSON.parse(t);ss('mz',ls('mz','[]').concat(Array.isArray(j.mz)?j.mz:[]));ss('mzw',Object.assign(ls('mzw','{}'),j.mzw||{}));load();mylist()}catch(err){alert('الملف هذا مو ملف ميزان')}})};
 const tab=t=>{$('va').hidden=t!=='A';$('vt').hidden=t!=='T';$('tA').classList.toggle('on',t==='A');$('tT').classList.toggle('on',t==='T')};
 $('tA').onclick=()=>tab('A');
 $('tT').onclick=()=>{tab('T');mylist()};
-loadW();
-fetch('learned.json').then(x=>x.ok?x.json():null).then(j=>{if(j&&typeof j==='object'){REMOTE=Object.assign({mz:[],mzw:{}},j);loadW()}}).catch(()=>{});
-
-$('go').onclick=run;
-$('ex').onclick=()=>{$('sadr').value='يا دار من بعد الأحبّة ما بقى';$('ajuz').value='غير الصدى والريح تنعى والهوى';run()};
-$('clr').onclick=()=>{$('sadr').value='';$('ajuz').value='';$('out').innerHTML=''};
-document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')run()});
+load();
+fetch('learned.json').then(x=>x.ok?x.json():null).then(j=>{if(j&&typeof j==='object'){REMOTE=Object.assign({mz:[],mzw:{}},j);load()}}).catch(()=>{});
+let tm;['sadr','ajuz'].forEach(i=>$(i).oninput=()=>{clearTimeout(tm);tm=setTimeout(run,300)});
+const EX=[['الله من قلب غدا فيه تفريق','يتلى ضعون مبعدين المناحي'],['البارحه يوم الخلايق نياما','بيحت من كثر البكى كل مكنون'],['احمس ثلاثٍ يا نديمي على ساق','ريحه على جمر الغضا يفضح السوق']];let ei=0;
+$('ex').onclick=()=>{[$('sadr').value,$('ajuz').value]=EX[ei++%EX.length];run()};
+$('clr').onclick=()=>{$('sadr').value='';$('ajuz').value='';$('out').innerHTML='';$('sadr').focus()};
 </script>
 </body>
 </html>
